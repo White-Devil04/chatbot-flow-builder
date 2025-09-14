@@ -83,8 +83,8 @@ function FlowCanvas({
             onPaneClick={onPaneClick}
             nodeTypes={nodeTypes}
         >
-            <Controls />
-            <MiniMap />
+            <Controls style={{ color: '#222', background: '#fff' }} />
+            <MiniMap maskColor="#aaa" />
             <Background variant="dots" gap={20} size={0.5} />
         </ReactFlow>
     );
