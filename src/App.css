@@ -1,0 +1,375 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f5f5f5;
+}
+
+.app {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* Flow Builder Layout */
+.flow-builder {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+.flow-builder-sidebar {
+  width: 300px;
+  background: white;
+  border-right: 1px solid #e1e5e9;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+.flow-builder-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #f8f9fa;
+}
+
+.flow-builder-header {
+  height: 60px;
+  background: white;
+  border-bottom: 1px solid #e1e5e9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.flow-builder-header h1 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.save-button {
+  background: #3182ce;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.save-button:hover {
+  background: #2c5aa0;
+}
+
+.test-button {
+  background: #38a169;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.test-button:hover {
+  background: #2f855a;
+}
+
+.flow-builder-canvas {
+  flex: 1;
+  position: relative;
+}
+
+/* Nodes Panel */
+.nodes-panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.nodes-panel-header {
+  padding: 20px;
+  border-bottom: 1px solid #e1e5e9;
+}
+
+.nodes-panel-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 4px;
+}
+
+.nodes-panel-header p {
+  font-size: 14px;
+  color: #718096;
+}
+
+.nodes-panel-content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.node-type {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid #e1e5e9;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  cursor: grab;
+  background: white;
+  transition: all 0.2s;
+}
+
+.node-type:hover {
+  border-color: #3182ce;
+  box-shadow: 0 2px 8px rgba(49, 130, 206, 0.15);
+  transform: translateY(-1px);
+}
+
+.node-type:active {
+  cursor: grabbing;
+}
+
+.node-type-icon {
+  font-size: 20px;
+  margin-right: 12px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f7fafc;
+  border-radius: 6px;
+}
+
+.node-type-info {
+  flex: 1;
+}
+
+.node-type-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #2d3748;
+  margin-bottom: 2px;
+}
+
+.node-type-description {
+  font-size: 12px;
+  color: #718096;
+}
+
+/* Settings Panel */
+.settings-panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-panel-header {
+  padding: 20px;
+  border-bottom: 1px solid #e1e5e9;
+}
+
+.settings-panel-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 8px;
+}
+
+.selected-node-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.node-icon {
+  font-size: 16px;
+}
+
+.node-type {
+  font-size: 14px;
+  color: #718096;
+}
+
+.settings-panel-content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.settings-panel-content p {
+  color: #718096;
+  font-size: 14px;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.setting-group {
+  margin-bottom: 20px;
+}
+
+.setting-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #2d3748;
+  margin-bottom: 8px;
+}
+
+.setting-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e1e5e9;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 80px;
+  transition: border-color 0.2s;
+}
+
+.setting-group textarea:focus {
+  outline: none;
+  border-color: #3182ce;
+  box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
+}
+
+/* Text Node */
+.text-node {
+  background: white;
+  border: 1px solid #e1e5e9;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  min-width: 200px;
+  max-width: 300px;
+}
+
+.text-node-content {
+  padding: 16px;
+}
+
+.text-node-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.text-node-icon {
+  font-size: 16px;
+  margin-right: 8px;
+}
+
+.text-node-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #2d3748;
+}
+
+.text-node-body {
+  font-size: 14px;
+  color: #4a5568;
+  line-height: 1.4;
+  min-height: 20px;
+  word-wrap: break-word;
+}
+
+/* React Flow customizations */
+.react-flow__node {
+  font-family: inherit;
+}
+
+.react-flow__handle {
+  width: 8px;
+  height: 8px;
+  border: 2px solid white;
+}
+
+.react-flow__handle-top {
+  top: -4px;
+}
+
+.react-flow__handle-bottom {
+  bottom: -4px;
+}
+
+.react-flow__edge-path {
+  stroke: #a0aec0;
+  stroke-width: 2;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: #3182ce;
+}
+
+.react-flow__controls {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e1e5e9;
+}
+
+.react-flow__controls-button {
+  background: white;
+  border-bottom: 1px solid #e1e5e9;
+}
+
+.react-flow__controls-button:hover {
+  background: #f7fafc;
+}
+
+.react-flow__minimap {
+  background: white;
+  border: 1px solid #e1e5e9;
+  border-radius: 4px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .flow-builder-sidebar {
+    width: 250px;
+  }
+  
+  .flow-builder-header h1 {
+    font-size: 18px;
+  }
+  
+  .save-button {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .flow-builder {
+    flex-direction: column;
+  }
+  
+  .flow-builder-sidebar {
+    width: 100%;
+    height: 200px;
+    border-right: none;
+    border-bottom: 1px solid #e1e5e9;
+  }
+  
+  .flow-builder-main {
+    height: calc(100vh - 200px);
+  }
+}
